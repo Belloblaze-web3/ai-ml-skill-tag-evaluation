@@ -18,6 +18,12 @@ The evaluation found that the model produces generally relevant tags but misses 
 
 The recommended first improvement is a two-pass, vocabulary-constrained extractor that normalizes aliases, grounds every tag in an explicit text mention, and separately classifies required versus preferred skills.
 
+## Tagged-skill distribution
+
+The chart below shows how frequently each normalized model tag appears across the 50 job descriptions. `Microsoft Excel` and `Python` are the most frequent tags, while unsupported tags such as `Leadership`, `SAP`, `Kubernetes`, and `Blockchain` are also visible in the distribution.
+
+![Distribution of model-tagged skills across 50 job descriptions](outputs/tagged_skill_distribution.png)
+
 ## Evaluation approach
 
 A predicted tag is labeled **right** when it maps to a skill explicitly mentioned in the job description and belongs to the approved vocabulary. It is labeled **wrong** when it is outside the approved vocabulary or is not supported by the description. A skill is labeled **missing** when it is explicitly mentioned but absent from the model output.
@@ -50,13 +56,15 @@ Overlapping skills are handled conservatively; for example, `User Research` is t
 │   ├── job_descriptions_tagged.csv
 │   └── skill_list.csv
 ├── outputs/
+│   ├── tagged_skill_distribution.png
 │   ├── tag_labels.csv
 │   ├── summary.json
 │   ├── writeup.md
 │   ├── writeup.pdf
 │   └── tag_evaluation_submission.zip
 └── src/
-    └── evaluate_tags.py
+    ├── evaluate_tags.py
+    └── plot_tag_distribution.py
 ```
 
 ## Reproduce the analysis
@@ -66,6 +74,7 @@ Requires Python 3 and pandas.
 ```bash
 pip install pandas
 python src/evaluate_tags.py
+python src/plot_tag_distribution.py
 ```
 
 The evaluator reads the two files in `data/` and writes the labels and summary to `tag_evaluation/` by default. The checked-in `outputs/` directory contains the final run used for the submission.
@@ -73,6 +82,7 @@ The evaluator reads the two files in `data/` and writes the labels and summary t
 ## Outputs
 
 - `outputs/tag_labels.csv` — one row per job description with right, wrong, and missing tags
+- `outputs/tagged_skill_distribution.png` — chart of normalized tag frequency across job descriptions
 - `outputs/summary.json` — machine-readable metrics and counts
 - `outputs/writeup.pdf` — concise submission-ready report
 - `outputs/writeup.md` — editable Markdown version of the report
