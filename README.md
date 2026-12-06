@@ -57,6 +57,7 @@ Overlapping skills are handled conservatively; for example, `User Research` is t
 │   └── skill_list.csv
 ├── outputs/
 │   ├── tagged_skill_distribution.png
+│   ├── data_quality_audit.md
 │   ├── tag_labels.csv
 │   ├── summary.json
 │   ├── writeup.md
@@ -64,7 +65,8 @@ Overlapping skills are handled conservatively; for example, `User Research` is t
 │   └── tag_evaluation_submission.zip
 └── src/
     ├── evaluate_tags.py
-    └── plot_tag_distribution.py
+    ├── plot_tag_distribution.py
+    └── validate_outputs.py
 ```
 
 ## Reproduce the analysis
@@ -75,6 +77,7 @@ Requires Python 3 and pandas.
 pip install pandas
 python src/evaluate_tags.py
 python src/plot_tag_distribution.py
+python src/validate_outputs.py
 ```
 
 The evaluator reads the two files in `data/` and writes the labels and summary to `tag_evaluation/` by default. The checked-in `outputs/` directory contains the final run used for the submission.
@@ -83,6 +86,7 @@ The evaluator reads the two files in `data/` and writes the labels and summary t
 
 - `outputs/tag_labels.csv` — one row per job description with right, wrong, and missing tags
 - `outputs/tagged_skill_distribution.png` — chart of normalized tag frequency across job descriptions
+- `outputs/data_quality_audit.md` — professional data-quality and reproducibility audit
 - `outputs/summary.json` — machine-readable metrics and counts
 - `outputs/writeup.pdf` — concise submission-ready report
 - `outputs/writeup.md` — editable Markdown version of the report
