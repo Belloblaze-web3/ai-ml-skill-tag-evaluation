@@ -1,0 +1,87 @@
+# AI & Machine Learning Job-Skill Tag Evaluation
+
+A reproducible evaluation of model-generated skill tags for 50 synthetic job descriptions. The project measures tag precision, skill recall, missed required skills, missed preferred skills, and recurring model failure patterns.
+
+## Executive summary
+
+The evaluation found that the model produces generally relevant tags but misses a meaningful number of skills, especially optional skills explicitly listed in job descriptions.
+
+| Metric | Result |
+|---|---:|
+| Correct predicted tags | 172 / 200 |
+| Tag precision | **86.0%** |
+| Applicable skill instances | 228 |
+| Missing skill instances | 56 |
+| Overall skill recall | **75.4%** |
+| Required-skill miss rate | **14.6%** |
+| Preferred-skill miss rate | **60.0%** |
+
+The recommended first improvement is a two-pass, vocabulary-constrained extractor that normalizes aliases, grounds every tag in an explicit text mention, and separately classifies required versus preferred skills.
+
+## Evaluation approach
+
+A predicted tag is labeled **right** when it maps to a skill explicitly mentioned in the job description and belongs to the approved vocabulary. It is labeled **wrong** when it is outside the approved vocabulary or is not supported by the description. A skill is labeled **missing** when it is explicitly mentioned but absent from the model output.
+
+The evaluator distinguishes required and preferred skills. Wording such as `bonus`, `plus`, and `nice to have` marks a skill as preferred rather than required. The evaluation also normalizes common aliases and spelling variants:
+
+- `Excel` → `Microsoft Excel`
+- `JS` → `JavaScript`
+- `Node` → `Node.js`
+- `API` → `REST APIs`
+- `Postgres` → `PostgreSQL`
+- `ML` → `Machine Learning`
+- `Social Media` → `Social Media Marketing`
+- `Financial Modeling` → `Financial Modelling`
+
+Overlapping skills are handled conservatively; for example, `User Research` is treated as one skill rather than also counting the shorter `Research`.
+
+## Main failure patterns
+
+1. **Unsupported or irrelevant tags:** plausible-sounding skills such as `Kubernetes`, `Blockchain`, `Leadership`, `SAP`, and `Teamwork` are sometimes added without evidence in the description.
+2. **Missed required skills:** the model omits required or everyday-use skills such as `React`, `Git`, `Docker`, `PostgreSQL`, and `REST APIs`.
+3. **Weak preferred-skill handling:** optional skills are frequently dropped, including `Zendesk`, `Prototyping`, `Social Media Marketing`, and `HR Operations`.
+
+## Repository structure
+
+```text
+.
+├── README.md
+├── data/
+│   ├── job_descriptions_tagged.csv
+│   └── skill_list.csv
+├── outputs/
+│   ├── tag_labels.csv
+│   ├── summary.json
+│   ├── writeup.md
+│   ├── writeup.pdf
+│   └── tag_evaluation_submission.zip
+└── src/
+    └── evaluate_tags.py
+```
+
+## Reproduce the analysis
+
+Requires Python 3 and pandas.
+
+```bash
+pip install pandas
+python src/evaluate_tags.py
+```
+
+The evaluator reads the two files in `data/` and writes the labels and summary to `tag_evaluation/` by default. The checked-in `outputs/` directory contains the final run used for the submission.
+
+## Outputs
+
+- `outputs/tag_labels.csv` — one row per job description with right, wrong, and missing tags
+- `outputs/summary.json` — machine-readable metrics and counts
+- `outputs/writeup.pdf` — concise submission-ready report
+- `outputs/writeup.md` — editable Markdown version of the report
+- `outputs/tag_evaluation_submission.zip` — packaged submission bundle
+
+## Data note
+
+The dataset and vocabulary are synthetic materials supplied for this evaluation exercise. No real personal data is included. The repository intentionally excludes personal names, colleges, photographs, and unrelated account information.
+
+## License
+
+This repository is provided for evaluation and educational purposes. The synthetic source data is included only to make the analysis reproducible.

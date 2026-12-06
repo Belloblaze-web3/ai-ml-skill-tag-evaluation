@@ -1,0 +1,18 @@
+{
+  "descriptions": 50,
+  "predicted_tag_instances": 200,
+  "right_tag_instances": 172,
+  "wrong_tag_instances": 28,
+  "applicable_skill_instances": 228,
+  "missing_skill_instances": 56,
+  "tag_precision": 0.86,
+  "skill_recall": 0.7543859649122807,
+  "wrong_tag_rate": 0.14,
+  "missed_skill_rate": 0.24561403508771928,
+  "required_skill_instances": 178,
+  "required_missing_instances": 26,
+  "required_missed_skill_rate": 0.14606741573033707,
+  "preferred_skill_instances": 50,
+  "preferred_missing_instances": 30,
+  "preferred_missed_skill_rate": 0.6
+}
