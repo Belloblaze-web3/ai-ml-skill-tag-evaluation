@@ -1,0 +1,11 @@
+jd_id,title,right_tags,wrong_tags,missing_tags,review_basis
+JD001,Data Analyst Intern,Microsoft Excel; Python; Statistics,Teamwork,Data Cleaning,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD002,Frontend Developer Intern,CSS; JavaScript; TypeScript,,HTML; React,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD003,Backend Developer Intern,Docker; Node.js; PostgreSQL; REST APIs,Leadership,Git; Python,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD004,Content Writer Intern,Content Writing; Research; SEO; WordPress,SAP,,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD005,Marketing Intern,Canva; Copywriting; Email Marketing; Google Analytics; Social Media Marketing,Machine Learning,,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD006,UI/UX Design Intern,Design Systems; Figma; User Research; Wireframing,,Prototyping,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD007,Finance Intern,Accounting; Financial Modelling; GST; Microsoft Excel,Kubernetes,Tally,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD008,Machine Learning Intern,PyTorch; Python; SQL; Statistics,Time Management,Machine Learning; Pandas,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD009,Customer Support Intern,Customer Support; Written English; Zendesk,,Microsoft Excel,Checked against explicit skill mentions in the description and the approved vocabulary.
+JD010,HR Intern,Recruiting,,HR Operations; Interviewing; Microsoft Excel,Checked against explicit skill mentions in the description and the approved vocabulary.

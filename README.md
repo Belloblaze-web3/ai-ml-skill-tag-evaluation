@@ -18,6 +18,8 @@ The evaluation found that the model produces generally relevant tags but misses 
 
 The recommended first improvement is a two-pass, vocabulary-constrained extractor that normalizes aliases, grounds every tag in an explicit text mention, and separately classifies required versus preferred skills.
 
+The three follow-up recommendations are implemented: vocabulary-constrained tagging, separate required/preferred handling with a role-stratified holdout review set, and automated regression checks comparing the improved method with the raw model-tag baseline. The improved method increases precision from 77.0% to 86.0% and recall from 67.5% to 75.4% on this synthetic dataset.
+
 ## Tagged-skill distribution
 
 The chart below shows how frequently each normalized model tag appears across the 50 job descriptions. `Microsoft Excel` and `Python` are the most frequent tags, while unsupported tags such as `Leadership`, `SAP`, `Kubernetes`, and `Blockchain` are also visible in the distribution.
@@ -59,6 +61,9 @@ Overlapping skills are handled conservatively; for example, `User Research` is t
 ├── outputs/
 │   ├── tagged_skill_distribution.png
 │   ├── data_quality_audit.md
+│   ├── holdout_review.csv
+│   ├── method_comparison.csv
+│   ├── recommendation_results.md
 │   ├── submission_note.md
 │   ├── tag_labels.csv
 │   ├── summary.json
@@ -67,6 +72,8 @@ Overlapping skills are handled conservatively; for example, `User Research` is t
 │   └── tag_evaluation_submission.zip
 └── src/
     ├── evaluate_tags.py
+    ├── compare_methods.py
+    ├── create_holdout.py
     ├── plot_tag_distribution.py
     └── validate_outputs.py
 ```
@@ -89,6 +96,9 @@ The evaluator reads the two files in `data/` and writes the labels and summary t
 - `outputs/tag_labels.csv` — one row per job description with right, wrong, and missing tags
 - `outputs/tagged_skill_distribution.png` — chart of normalized tag frequency across job descriptions
 - `outputs/data_quality_audit.md` — professional data-quality and reproducibility audit
+- `outputs/holdout_review.csv` — role-stratified review set with one description per job family
+- `outputs/method_comparison.csv` — raw-tag baseline versus normalized constrained method
+- `outputs/recommendation_results.md` — implementation record for the three follow-up recommendations
 - `outputs/summary.json` — machine-readable metrics and counts
 - `outputs/writeup.pdf` — concise submission-ready report
 - `outputs/writeup.md` — editable Markdown version of the report
